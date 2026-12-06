@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тимофей Сигуньков, AI-инженер / Full-stack разработчик</title>
+<meta name="description" content="AI-инженер и Full-stack разработчик. Веб-платформы, внутренние системы и Telegram-боты. Удаленно, UTC+7.">
+<meta name="theme-color" content="#17191D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тимофей Сигуньков, AI-инженер / Full-stack разработчик">
+<meta property="og:description" content="Кейсы с видео: система клиники, бот записи, Finance Tracker, KERN.">
+<meta property="og:image" content="https://t1m0sh7.github.io/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<script>
+  (function () {
+    var d = document.documentElement, l = null;
+    try { l = localStorage.getItem('lang'); } catch (e) {}
+    if (l !== 'ru' && l !== 'en') l = /^(ru|be|uk|kk)\b/i.test(navigator.language || '') ? 'ru' : 'en';
+    var m = window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.lang = l; d.className += ' js' + (m ? ' motion' : '') + (l === 'en' ? ' i18n-pending' : '');
+    if (l === 'en') setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500);
+  })();
+</script>
+<script src="js/i18n.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#cases" data-i18n="skip">К кейсам</a>
+
+<header class="bar" id="top">
+  <div class="wrap bar__in">
+    <a class="bar__name" href="#top" data-i18n="name">Тимофей Сигуньков</a>
+    <nav class="bar__nav" aria-label="Разделы" data-i18n-aria="nav_aria">
+      <a href="#cases" data-i18n="nav_cases">Кейсы</a>
+      <a href="#stack" data-i18n="nav_stack">Стек</a>
+      <a href="#contact" data-i18n="nav_contact">Контакты</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык / Language">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero wrap" aria-labelledby="h-name">
+    <div class="hero__id">
+      <div class="hero__photo" data-parallax="0.06">
+        <img src="assets/img/avatar.webp" width="160" height="160" alt="Тимофей Сигуньков" data-i18n-alt="name" fetchpriority="high">
+      </div>
+      <div class="hero__head" data-parallax="0.03">
+        <p class="label"><span class="dot"></span><span data-i18n="loc">Удаленно · UTC+7</span><span class="clock" hidden><span class="clock__sep"> · </span><span data-i18n="now">сейчас</span> <time id="clock"></time></span></p>
+        <h1 id="h-name" class="hero__name"><span data-i18n="first">Тимофей</span> <span data-i18n="last">Сигуньков</span></h1>
+        <p class="hero__role" data-i18n="role">AI-инженер / Full-stack разработчик</p>
+      </div>
+    </div>
+
+    <div class="hero__body">
+      <div>
+        <p class="lede"><span class="lede__a" data-i18n="lede_a">Разработчик в швейцарской IT-компании.</span> <span data-i18n="lede_b">Делаю веб-платформы, внутренние системы и Telegram-ботов. От идеи до продакшена.</span></p>
+        <div class="cta">
+          <a class="btn btn--main" href="https://t.me/sigunkovv" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4Zm-3.3 3.3-8.7 7.9-.3 3.6-1.6-5 10.2-6.4c.5-.3.9-.1.4.4Z" fill="currentColor"/></svg>
+            <span data-i18n="btn_tg">Написать в Telegram</span>
+          </a>
+          <a class="btn" href="assets/cv/sigunkov-cv-ru.pdf" download="Sigunkov_CV_RU.pdf" data-cv>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="btn_cv">Скачать резюме</span><span class="btn__meta">PDF</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="index" aria-labelledby="idx-label">
+        <p class="label" id="idx-label">// <span data-i18n="index_label">На странице</span></p>
+        <ol>
+          <li><a href="#case-clinic"><span data-i18n="c1_title">Система клиники</span><span class="index__m"><i class="tri"></i><span data-i18n="video">видео</span> 0:57</span></a></li>
+          <li><a href="#case-bot"><span data-i18n="c2_title">Бот записи в клинику</span><span class="index__m"><i class="tri"></i><span data-i18n="video">видео</span> 1:14</span></a></li>
+          <li><a href="#case-finance"><span>Finance Tracker</span><span class="index__m"><i class="tri"></i><span data-i18n="video">видео</span> 0:52</span></a></li>
+          <li><a href="#case-kern"><span>KERN</span><span class="index__m"><span class="dot dot--acc"></span><span data-i18n="c4_status">онлайн</span></span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section id="cases" class="wrap sect" aria-labelledby="h-cases">
+    <h2 id="h-cases" class="label sect__h">// <span data-i18n="sect_cases">Кейсы</span></h2>
+
+    <!-- 1. Clinic system -->
+    <article class="case case--wide" id="case-clinic">
+      <figure class="player rv" data-video="clinic-system" data-ratio="16/10" style="--ratio:16/10">
+        <div class="player__screen">
+          <video muted playsinline loop preload="none" width="1152" height="720"
+            poster="assets/img/clinic-system-ru.webp"
+            data-src-ru="assets/video/clinic-system-ru.mp4" data-src-en="assets/video/clinic-system-en.mp4"
+            data-poster-ru="assets/img/clinic-system-ru.webp" data-poster-en="assets/img/clinic-system-en.webp"
+            aria-label="Видео: система клиники" data-i18n-aria="c1_video"></video>
+        </div>
+        <figcaption class="player__bar">
+          <button type="button" class="pbtn pbtn--play" aria-label="Смотреть" data-i18n-aria="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+          <span class="tc"><span class="tc__cur">0:00</span> / <span class="tc__dur">0:57</span></span>
+          <span class="track" aria-hidden="true"><span class="track__fill"></span></span>
+          <span class="ptag" data-i18n="vlang">RU</span>
+          <button type="button" class="pbtn pbtn--fs" aria-label="Во весь экран" data-i18n-aria="fs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </figcaption>
+      </figure>
+
+      <div class="case__info case__info--wide">
+        <div class="case__text">
+          <div class="case__top rv"><span class="label" data-i18n="c1_kicker">Многопрофильный медицинский центр</span></div>
+          <p class="status rv"><span class="dot dot--acc"></span><span data-i18n="c1_status">в продакшене · с 2025</span></p>
+          <h3 class="case__title rv" data-i18n="c1_title">Система клиники</h3>
+          <p class="case__p rv" data-i18n="c1_text">Сделал с нуля систему ведения пациентов и веду ее в продакшене. Карточки пациентов, приемы, заметки врачей, дашборд по сотрудникам.</p>
+          <ul class="feats rv">
+            <li data-i18n="c1_f1">Аудит действий</li>
+            <li data-i18n="c1_f2">Интеграция с МИС по API</li>
+            <li data-i18n="c1_f3">AI на Claude API</li>
+          </ul>
+          <p class="stackline rv">Next.js · PostgreSQL · Claude API</p>
+          <p class="note rv" data-i18n="c1_note">В видео вымышленные данные</p>
+        </div>
+        <dl class="metrics metrics--clinic">
+          <div class="m m--hero rv"><dt class="m__l" data-i18n="c1_l1">клинических записей</dt><dd class="m__n" data-count="8000" data-suffix="+">8 000+</dd></div>
+          <div class="m rv"><dt class="m__l" data-i18n="c1_l2">приемов</dt><dd class="m__n" data-count="6000" data-suffix="+">6 000+</dd></div>
+          <div class="m rv"><dt class="m__l" data-i18n="c1_l3">пациентов</dt><dd class="m__n" data-count="650" data-suffix="+">650+</dd></div>
+          <div class="m rv"><dt class="m__l" data-i18n="c1_l4">сотрудников</dt><dd class="m__n" data-count="30" data-prefix="~">~30</dd></div>
+          <div class="m rv"><dt class="m__l" data-i18n="c1_l5">уровня ролей</dt><dd class="m__n" data-count="4">4</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <!-- 2. Clinic bot -->
+    <article class="case" id="case-bot">
+      <figure class="player rv" data-video="clinic-bot" style="--ratio:16/9">
+        <div class="player__screen">
+          <video muted playsinline loop preload="none" width="1280" height="720"
+            poster="assets/img/clinic-bot-ru.webp"
+            data-src-ru="assets/video/clinic-bot-ru.mp4" data-src-en="assets/video/clinic-bot-en.mp4"
+            data-poster-ru="assets/img/clinic-bot-ru.webp" data-poster-en="assets/img/clinic-bot-en.webp"
+            aria-label="Видео: бот записи в клинику" data-i18n-aria="c2_video"></video>
+        </div>
+        <figcaption class="player__bar">
+          <button type="button" class="pbtn pbtn--play" aria-label="Смотреть" data-i18n-aria="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+          <span class="tc"><span class="tc__cur">0:00</span> / <span class="tc__dur">1:14</span></span>
+          <span class="track" aria-hidden="true"><span class="track__fill"></span></span>
+          <span class="ptag" data-i18n="vlang">RU</span>
+          <button type="button" class="pbtn pbtn--fs" aria-label="Во весь экран" data-i18n-aria="fs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </figcaption>
+      </figure>
+
+      <div class="case__info">
+        <div class="case__top rv"><span class="label" data-i18n="c2_kicker">Telegram-бот + Mini App</span></div>
+        <p class="status rv"><span class="dot"></span><span data-i18n="c2_status">свой продукт</span></p>
+        <h3 class="case__title rv" data-i18n="c2_title">Бот записи в клинику</h3>
+        <p class="case__p rv" data-i18n="c2_text">Пациент записывается к врачу в Mini App или просто пишет боту. AI на Claude разбирает сообщение и отвечает. Бот напоминает о приеме. Администратор видит заявки, расписание и аналитику в своей панели.</p>
+        <ul class="feats rv">
+          <li data-i18n="c2_f1">Mini App с календарем</li>
+          <li data-i18n="c2_f2">AI-разбор заявок</li>
+          <li data-i18n="c2_f3">Панель администратора</li>
+          <li data-i18n="c2_f4">Роли сотрудников</li>
+        </ul>
+        <p class="stackline rv">grammY · Hono · React 19 · PostgreSQL · Claude API</p>
+        <p class="note rv" data-i18n="c2_note">Клиника в видео вымышленная</p>
+      </div>
+    </article>
+
+    <!-- 3. Finance Tracker -->
+    <article class="case case--flip" id="case-finance">
+      <figure class="player rv" data-video="finance" style="--ratio:16/9">
+        <div class="player__screen">
+          <video muted playsinline loop preload="none" width="1280" height="720"
+            poster="assets/img/finance-ru.webp"
+            data-src-ru="assets/video/finance-ru.mp4" data-src-en="assets/video/finance-en.mp4"
+            data-poster-ru="assets/img/finance-ru.webp" data-poster-en="assets/img/finance-en.webp"
+            aria-label="Видео: Finance Tracker" data-i18n-aria="c3_video"></video>
+        </div>
+        <figcaption class="player__bar">
+          <button type="button" class="pbtn pbtn--play" aria-label="Смотреть" data-i18n-aria="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+          <span class="tc"><span class="tc__cur">0:00</span> / <span class="tc__dur">0:52</span></span>
+          <span class="track" aria-hidden="true"><span class="track__fill"></span></span>
+          <span class="ptag" data-i18n="vlang">RU</span>
+          <button type="button" class="pbtn pbtn--fs" aria-label="Во весь экран" data-i18n-aria="fs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </figcaption>
+      </figure>
+
+      <div class="case__info">
+        <div class="case__top rv"><span class="label" data-i18n="c3_kicker">Свой продукт</span></div>
+        <p class="status rv"><span class="dot"></span><span data-i18n="c3_status">бот + PWA</span></p>
+        <h3 class="case__title rv">Finance Tracker</h3>
+        <p class="case__sub rv" data-i18n="c3_sub">Telegram-бот и PWA для учета денег</p>
+        <div class="chat rv" aria-hidden="true">
+          <div class="bub bub--me"><span class="wave"><i style="height:30%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:35%"></i><i style="height:75%"></i><i style="height:50%"></i><i style="height:90%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:30%"></i></span><span data-i18n="c3_voice">Голосовое · 0:04</span></div>
+          <div class="bub bub--bot" data-i18n="c3_reply">Кофе, 180 THB. Записал в «Еда».</div>
+        </div>
+        <p class="case__p rv" data-i18n="c3_text">Записывает расходы голосом или текстом. Мультивалютность, бюджеты, серии и достижения. Ассистент задач с интеграцией Todoist.</p>
+        <p class="stackline rv">React 19 · SQLite/Drizzle · Telegram Bot API</p>
+      </div>
+    </article>
+
+    <!-- 4. KERN -->
+    <article class="case" id="case-kern">
+      <a class="shot rv" href="http://185.193.127.110/" target="_blank" rel="noopener">
+        <span class="shot__chrome"><i></i><i></i><i></i><span class="shot__url">185.193.127.110</span><span class="shot__go"><span data-i18n="c4_open">Открыть сайт</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></span>
+        <img src="assets/img/kern.webp" width="1280" height="693" loading="lazy" decoding="async" alt="Главная страница KERN" data-i18n-alt="c4_alt">
+      </a>
+
+      <div class="case__info">
+        <div class="case__top rv"><span class="label" data-i18n="c4_kicker">Швейцарская IT-компания</span></div>
+        <p class="status rv"><span class="dot dot--acc"></span><span data-i18n="c4_status">онлайн</span></p>
+        <h3 class="case__title rv">KERN</h3>
+        <p class="case__sub rv" data-i18n="c4_sub">Корпоративная платформа с нуля</p>
+        <dl class="metrics metrics--three">
+          <div class="m rv"><dt class="m__l" data-i18n="c4_l1">языков</dt><dd class="m__n" data-count="5">5</dd></div>
+          <div class="m rv"><dt class="m__l" data-i18n="c4_l2">услуг в каталоге</dt><dd class="m__n" data-count="60" data-suffix="+">60+</dd></div>
+          <div class="m rv"><dt class="m__l" data-i18n="c4_l3">интерактивная сцена</dt><dd class="m__n">3D</dd></div>
+        </dl>
+        <p class="case__p rv" data-i18n="c4_text">Сделал с нуля мультиязычную платформу компании. Интерактивная 3D-сцена и каталог услуг.</p>
+        <p class="stackline rv">Next.js · React 19 · three.js</p>
+        <p class="rv"><a class="link" href="http://185.193.127.110/" target="_blank" rel="noopener"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><u>185.193.127.110</u></a></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- STACK + HOW -->
+  <section id="stack" class="wrap sect info" aria-label="Стек и подход" data-i18n-aria="stack_aria">
+    <div>
+      <h2 class="label sect__h">// <span data-i18n="sect_stack">Стек</span></h2>
+      <ul class="chips">
+        <li class="rv">TypeScript</li><li class="rv">Node.js</li><li class="rv">React 19</li><li class="rv">Next.js</li><li class="rv">PostgreSQL</li><li class="rv">SQLite/Drizzle</li><li class="rv">Python</li><li class="rv">Claude API</li><li class="rv" data-i18n="chip_agents">LLM-агенты</li><li class="rv">Linux/VPS</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="label sect__h">// <span data-i18n="sect_how">Как работаю</span></h2>
+      <p class="how__p rv" data-i18n="how_text">AI-first. Пишу код в Claude Code с субагентами и автоматизирую рутину. Задачу веду сам, от постановки до деплоя.</p>
+      <ol class="steps">
+        <li class="rv"><span class="steps__n">1</span><span data-i18n="step1">Ставлю задачу</span></li>
+        <li class="rv"><span class="steps__n">2</span><span data-i18n="step2">Пишу код с агентами</span></li>
+        <li class="rv"><span class="steps__n">3</span><span data-i18n="step3">Проверяю и тестирую</span></li>
+        <li class="rv"><span class="steps__n">4</span><span data-i18n="step4">Деплою на VPS</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap sect" aria-labelledby="h-contact">
+    <h2 id="h-contact" class="label sect__h">// <span data-i18n="sect_contact">Контакты</span></h2>
+    <div class="contact rv">
+      <div class="contact__main">
+        <p class="contact__lead" data-i18n="contact_lead">Проще всего написать в Telegram.</p>
+        <a class="contact__tg" href="https://t.me/sigunkovv" target="_blank" rel="noopener">@sigunkovv<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></a>
+        <ul class="contact__links">
+          <li><a href="https://www.linkedin.com/in/timofey-sigunkov/" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span>timofey-sigunkov</span></a></li>
+          <li><a href="https://career.habr.com/t1m0xaa" target="_blank" rel="noopener"><span class="label" data-i18n="habr">Хабр Карьера</span><span>t1m0xaa</span></a></li>
+          <li><a href="assets/cv/sigunkov-cv-ru.pdf" download="Sigunkov_CV_RU.pdf"><span class="label" data-i18n="cv_ru_l">Резюме RU</span><span data-i18n="cv_ru">На русском · PDF</span></a></li>
+          <li><a href="assets/cv/sigunkov-cv-en.pdf" download="Sigunkov_CV_EN.pdf"><span class="label" data-i18n="cv_en_l">Резюме EN</span><span data-i18n="cv_en">На английском · PDF</span></a></li>
+        </ul>
+      </div>
+      <a class="qr" href="https://t.me/sigunkovv" target="_blank" rel="noopener">
+        <img src="assets/img/qr-telegram.svg" width="176" height="176" loading="lazy" alt="QR-код: чат в Telegram @sigunkovv" data-i18n-alt="qr_alt">
+        <span data-i18n="qr_caption">Наведите камеру, откроется чат в Telegram</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot">
+    <span>© 2026 <span data-i18n="name">Тимофей Сигуньков</span></span>
+    <a href="#top" data-i18n="to_top">Наверх</a>
+  </div>
+</footer>
+</body>
+</html>

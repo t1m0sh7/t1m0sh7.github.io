@@ -1,0 +1,11 @@
+import { chromium } from 'file:///C:/projects/job/visual/demo/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
+const errs = [];
+const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', locale: 'en-US' });
+p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://127.0.0.1:8765/', { waitUntil: 'networkidle' });
+await p.evaluate(() => document.querySelector('#case-clinic').scrollIntoView()); await p.waitForTimeout(1500);
+console.log(JSON.stringify(await p.evaluate(() => ({ cls: document.documentElement.className, lang: document.documentElement.lang, nums: [...document.querySelectorAll('.cnt__live')].map(e => e.textContent), paused: [...document.querySelectorAll('video')].map(v => v.paused), op: getComputedStyle(document.querySelector('.rv')).opacity }))));
+await p.screenshot({ path: 'C:/projects/portfolio-site/_shots/desktop_en_reduced-motion.png' });
+console.log('errors', errs);
+await b.close();
