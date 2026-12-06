@@ -89,7 +89,10 @@ window.I18N = {
     cv_en: 'На английском · PDF',
     qr_alt: 'QR-код: чат в Telegram @sigunkovv',
     qr_caption: 'Наведите камеру, откроется чат в Telegram',
-    to_top: 'Наверх'
+    to_top: 'Наверх',
+    loading: 'Загрузка',
+    scroll: 'Листайте',
+    cur_open: 'Открыть'
   },
 
   en: {
@@ -181,6 +184,9 @@ window.I18N = {
     cv_en: 'In English · PDF',
     qr_alt: 'QR code: Telegram chat @sigunkovv',
     qr_caption: 'Scan to message me on Telegram',
-    to_top: 'Back to top'
+    to_top: 'Back to top',
+    loading: 'Loading',
+    scroll: 'Scroll',
+    cur_open: 'Open'
   }
 };
