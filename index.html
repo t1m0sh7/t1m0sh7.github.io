@@ -22,7 +22,9 @@
 <script>
   (function () {
     var d = document.documentElement, l = null;
-    try { l = localStorage.getItem('lang'); } catch (e) {}
+    // ?lang=en|ru wins over the saved choice and the browser language
+    try { l = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) {}
+    if (l !== 'ru' && l !== 'en') try { l = localStorage.getItem('lang'); } catch (e) {}
     if (l !== 'ru' && l !== 'en') l = /^(ru|be|uk|kk)\b/i.test(navigator.language || '') ? 'ru' : 'en';
     var m = window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     d.lang = l; d.className += ' js' + (m ? ' motion' : '') + (l === 'en' ? ' i18n-pending' : '');
@@ -120,7 +122,7 @@
   <section id="cases" class="cases" aria-labelledby="h-cases">
     <h2 id="h-cases" class="sr-only" data-i18n="sect_cases">Кейсы</h2>
 
-    <article class="case" aria-labelledby="c1-h">
+    <article class="case" id="clinic-system" aria-labelledby="c1-h">
       <div class="case__stage">
         <div class="frame" aria-hidden="true"><i class="frame__c frame__c--tl"></i><i class="frame__c frame__c--tr"></i><i class="frame__c frame__c--bl"></i><i class="frame__c frame__c--br"></i></div>
         <p class="case__top" aria-hidden="true"><span data-i18n="sect_cases">Кейсы</span><span>01 / 04</span></p>
@@ -158,7 +160,7 @@
       </div>
     </article>
 
-    <article class="case" aria-labelledby="c2-h">
+    <article class="case" id="clinic-bot" aria-labelledby="c2-h">
       <div class="case__stage">
         <div class="frame" aria-hidden="true"><i class="frame__c frame__c--tl"></i><i class="frame__c frame__c--tr"></i><i class="frame__c frame__c--bl"></i><i class="frame__c frame__c--br"></i></div>
         <p class="case__top" aria-hidden="true"><span data-i18n="sect_cases">Кейсы</span><span>02 / 04</span></p>
@@ -196,7 +198,7 @@
       </div>
     </article>
 
-    <article class="case" aria-labelledby="c3-h">
+    <article class="case" id="finance-tracker" aria-labelledby="c3-h">
       <div class="case__stage">
         <div class="frame" aria-hidden="true"><i class="frame__c frame__c--tl"></i><i class="frame__c frame__c--tr"></i><i class="frame__c frame__c--bl"></i><i class="frame__c frame__c--br"></i></div>
         <p class="case__top" aria-hidden="true"><span data-i18n="sect_cases">Кейсы</span><span>03 / 04</span></p>
@@ -233,7 +235,7 @@
       </div>
     </article>
 
-    <article class="case" aria-labelledby="c4-h">
+    <article class="case" id="kern" aria-labelledby="c4-h">
       <div class="case__stage">
         <div class="frame" aria-hidden="true"><i class="frame__c frame__c--tl"></i><i class="frame__c frame__c--tr"></i><i class="frame__c frame__c--bl"></i><i class="frame__c frame__c--br"></i></div>
         <p class="case__top" aria-hidden="true"><span data-i18n="sect_cases">Кейсы</span><span>04 / 04</span></p>

@@ -165,6 +165,11 @@
     if (next === lang) return;
     lang = next;
     try { localStorage.setItem('lang', lang); } catch (e) {}
+    // a shared link like /?lang=en#kern keeps working after a manual switch
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); history.replaceState(history.state, '', u.href); }
+    } catch (e) {}
     applyTexts();
     if (MOTION) ScrollTrigger.refresh();
   }
@@ -195,9 +200,12 @@
   });
 
   /* ---------- intro: soft fade and rise ---------- */
+  // only rendered words: on phones the glass copy is display:none, and GSAP measuring it
+  // briefly re-parents it, which clamps the page scroll (broke deep links like /#kern)
+  var words0 = $$('.hero__word, .glass__word').filter(function (w) { return w.offsetParent !== null; });
   gsap.timeline({ delay: .1, defaults: { ease: 'power3.out' } })
     .from('.hero__bg, .hero__cut', { opacity: 0, duration: 1.2, ease: 'power2.out' }, 0)
-    .from('.hero__word, .glass__word', { opacity: 0, y: 30, duration: 1.4 }, .1)
+    .from(words0, { opacity: 0, y: 30, duration: 1.4 }, .1)
     .from('.glass__img', { opacity: 0, duration: 1, ease: 'power2.out' }, .3)
     .from(railFill.parentNode, { opacity: 0, duration: .9, ease: 'power2.out' }, .4)
     .from('.hero__name, .hero__role', { opacity: 0, y: 16, duration: .9, stagger: .08 }, .5)
@@ -282,5 +290,53 @@
     });
   });
 
-  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  /* ---------- deep links: /#clinic-bot, /?lang=en#kern ----------
+     Jump only after ScrollTrigger has measured the final layout (load + fonts), else the position drifts.
+     Desktop: stop where the video has finished growing and the case trigger plays it.
+     Phones: case top, moved down only as much as needed to show the whole video. */
+  function hashTarget() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id || id === 'top') return null;
+    var el = document.getElementById(id);
+    return el && el.closest('main') ? el : null;
+  }
+  function caseY(el) {
+    var vh = window.innerHeight, top = el.getBoundingClientRect().top + window.scrollY;
+    if (!el.classList.contains('case')) return top;
+    if (isDesk()) {
+      var h = el.offsetHeight, start = top - vh * .9, end = top + h - vh;
+      return Math.min(end, start + (end - start) * .6 + vh * .05);
+    }
+    var fig = $('.media', el), y = top;
+    if (fig) {
+      var r = fig.getBoundingClientRect(), fTop = r.top + window.scrollY, fBot = r.bottom + window.scrollY;
+      if (fBot - y > vh) y = Math.min(fTop - 64, fBot - vh + 24);
+    }
+    return Math.max(0, y);
+  }
+  function goHash(smooth) {
+    var el = hashTarget();
+    if (!el) return;
+    if (lenis) lenis.resize(); // its cached scroll limit can be older than the final layout
+    var y = caseY(el);
+    if (lenis) lenis.scrollTo(y, smooth ? { duration: 1.4, easing: easeIO } : { immediate: true, force: true });
+    else window.scrollTo(0, y);
+    ScrollTrigger.update();
+  }
+  var userMoved = false;
+  if (hashTarget()) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { userMoved = true; }, { once: true, passive: true });
+    });
+  }
+  window.addEventListener('hashchange', function () { goHash(true); });
+
+  window.addEventListener('load', function () {
+    var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    fonts.then(function () {
+      ScrollTrigger.refresh();
+      if (hashTarget() && !userMoved) requestAnimationFrame(function () { goHash(false); });
+    });
+  });
 })();
