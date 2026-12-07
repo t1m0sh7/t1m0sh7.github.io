@@ -1,5 +1,6 @@
-/* v3. Pinned hero with 3 panel states, calm case motion, RU/EN, video players.
-   GSAP 3.15 + ScrollTrigger + SplitText, Lenis for smooth scroll. Without motion everything is static and usable. */
+/* v3.1. Free scroll (no snapping, no holds), one smoothing layer, transform/opacity only.
+   Smoothing: Lenis (lerp .1) does all of it; ScrollTrigger values use scrub: true, so nothing lags twice.
+   GSAP 3.15 + ScrollTrigger, Lenis 1.3. Without motion everything is static and usable. */
 (function () {
   'use strict';
   var DICT = window.I18N || {};
@@ -8,47 +9,41 @@
   var MOTION = root.classList.contains('motion') && !!window.gsap && !!window.ScrollTrigger;
   var DESK_Q = '(min-width: 900px) and (min-aspect-ratio: 1/1)';
   var NARROW_Q = '(max-width: 899px), (max-aspect-ratio: 1/1)';
-  if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  if (window.gsap && window.SplitText) gsap.registerPlugin(SplitText);
+  if (MOTION) gsap.registerPlugin(ScrollTrigger);
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function t(k) { return (DICT[lang] && DICT[lang][k]) || (DICT.ru && DICT.ru[k]) || ''; }
   function isDesk() { return window.matchMedia(DESK_Q).matches; }
 
-  /* ---------- counters ---------- */
+  /* ---------- counters: short, once per number ---------- */
+  var counted = new WeakSet();
   function fmt(n) { return new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'ru-RU').format(n).replace(/ /g, ' '); }
   function setCount(el, k) {
     var n = Math.round(+el.dataset.count * k);
     el.textContent = (el.dataset.prefix || '') + fmt(n) + (el.dataset.suffix || '');
   }
-  function countUp(els, delay) {
-    els = els.filter(function (e) { return e.dataset.count; });
+  function countUp(scope, delay) {
+    var els = $$('[data-count]', scope).filter(function (e) { return !counted.has(e); });
     if (!els.length) return;
-    if (!MOTION) { els.forEach(function (e) { setCount(e, 1); }); return; }
+    els.forEach(function (e) { counted.add(e); });
+    if (!MOTION) return;
     var o = { k: 0 };
     els.forEach(function (e) { setCount(e, 0); });
-    gsap.to(o, { k: 1, duration: 1.3, delay: delay || 0, ease: 'power2.out', onUpdate: function () { els.forEach(function (e) { setCount(e, o.k); }); } });
+    gsap.to(o, { k: 1, duration: .9, delay: delay || 0, ease: 'power3.out', onUpdate: function () { els.forEach(function (e) { setCount(e, o.k); }); } });
   }
   $$('[data-count]').forEach(function (e) { setCount(e, 1); });
 
-  /* ---------- split lines (masked) ---------- */
-  var splits = [];
-  function splitAll() {
-    if (!MOTION || !window.SplitText) return;
-    $$('.state__label, .state__title, [data-split], .case__k, .case__t, .hero__name, .hero__role').forEach(function (el) {
-      splits.push(SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'sl' }));
-    });
-  }
-  function unsplitAll() { splits.forEach(function (s) { s.revert(); }); splits = []; }
-  function linesOf(scope) { return scope ? $$('.sl', scope) : []; }
-
-  /* ---------- video players ---------- */
+  /* ---------- video players: only the active one plays ---------- */
   function fmtTime(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   var players = $$('[data-video]').map(function (fig) {
     var video = $('video', fig), pp = $('.vbar__pp', fig), fs = $('.vbar__fs', fig), line = $('.vbar__line', fig);
+    var fill = $('.vbar__fill', fig), dotw = $('.vbar__dotw', fig);
     var cur = $('.vbar__cur', fig), dur = $('.vbar__dur', fig);
-    var st = { want: false, raf: 0, srcLang: null };
+    var st = { want: false, raf: 0, srcLang: null, near: false, lastSec: -1 };
+    var posterImg = $('.media__poster', fig);
+    // poster as an async-decoded <img> over the video: decoding never blocks a scroll frame
+    function poster() { posterImg.src = video.dataset['poster' + (lang === 'en' ? 'En' : 'Ru')]; }
     function ensureSrc() {
       if (st.srcLang === lang) return;
       var tm = video.currentTime || 0, was = !video.paused;
@@ -61,13 +56,18 @@
     function pause() { if (!video.paused) video.pause(); }
     function draw() {
       var k = video.duration ? video.currentTime / video.duration : 0;
-      fig.style.setProperty('--vp', k.toFixed(4));
-      cur.textContent = fmtTime(video.currentTime);
-      line.setAttribute('aria-valuenow', Math.round(k * 100));
+      fill.style.transform = 'scaleX(' + k.toFixed(4) + ')';
+      dotw.style.transform = 'translateX(' + (k * 100).toFixed(2) + '%)';
+      var sec = Math.floor(video.currentTime);
+      if (sec !== st.lastSec) { st.lastSec = sec; cur.textContent = fmtTime(sec); line.setAttribute('aria-valuenow', Math.round(k * 100)); }
     }
     function loop() { draw(); st.raf = requestAnimationFrame(loop); }
     function label() { pp.setAttribute('aria-label', t(video.paused ? 'play' : 'pause')); }
-    video.addEventListener('play', function () { fig.classList.add('is-playing'); label(); cancelAnimationFrame(st.raf); loop(); });
+    video.addEventListener('play', function () {
+      players.forEach(function (o) { if (o.video !== video) o.pause(); });
+      fig.classList.add('is-playing'); label(); cancelAnimationFrame(st.raf); loop();
+    });
+    video.addEventListener('playing', function () { fig.classList.add('has-played'); });
     video.addEventListener('pause', function () { fig.classList.remove('is-playing'); label(); cancelAnimationFrame(st.raf); draw(); });
     video.addEventListener('loadedmetadata', function () { dur.textContent = fmtTime(video.duration); draw(); });
     pp.addEventListener('click', function () { st.want = false; if (video.paused) play(); else pause(); });
@@ -91,57 +91,61 @@
       else if (video.webkitEnterFullscreen) { play(); video.webkitEnterFullscreen(); }
     });
     return {
-      fig: fig, video: video,
-      want: function (on) { if (on) { st.want = true; play(); } else if (st.want) { pause(); } },
-      setLang: function () {
-        video.poster = video.dataset['poster' + (lang === 'en' ? 'En' : 'Ru')];
-        if (st.srcLang) ensureSrc();
-        label();
-      }
+      fig: fig, video: video, pause: pause,
+      near: function () { if (st.near) return; st.near = true; poster(); ensureSrc(); },
+      want: function (on) { if (on) { st.want = true; play(); } else if (st.want) { st.want = false; pause(); } },
+      setLang: function () { if (st.near) { poster(); ensureSrc(); } label(); }
     };
   });
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) players.forEach(function (p) { if (!p.video.paused) p.video.pause(); });
-  });
-  // phones: autoplay when the video is mostly in view (only with motion). Desktop is driven by the case timelines.
+  function playerIn(el) { return players.filter(function (p) { return el.contains(p.fig); })[0]; }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) players.forEach(function (p) { p.pause(); }); });
+  // posters and sources load only when a case gets close (below the fold stays idle)
+  if ('IntersectionObserver' in window) {
+    var nearIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { var p = playerIn(e.target); if (p) p.near(); nearIO.unobserve(e.target); } });
+    }, { rootMargin: '120% 0px' });
+    players.forEach(function (p) { nearIO.observe(p.fig); });
+  } else players.forEach(function (p) { p.near(); });
+  // phones: autoplay when the video is mostly in view (only with motion). Desktop is driven by the case triggers.
   if (MOTION && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var p = players.filter(function (x) { return x.fig === e.target; })[0];
-        if (p && !isDesk()) p.want(e.intersectionRatio > 0.55);
-      });
+    var playIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var p = playerIn(e.target); if (p && !isDesk()) p.want(e.intersectionRatio > 0.55); });
     }, { threshold: [0, 0.55, 1] });
-    players.forEach(function (p) { io.observe(p.fig); });
+    players.forEach(function (p) { playIO.observe(p.fig); });
   }
 
-  /* ---------- hero states ---------- */
-  var states = $$('.state'), pills = $$('.pill'), rail = $('.rail'), cur = 0, stTl = null;
+  /* ---------- hero states: soft crossfade ---------- */
+  var states = $$('.state'), pills = $$('.pill'), cur = 0;
+  var railFill = $('.rail__fill'), railDot = $('.rail__dotw');
   var lenis = null, heroST = null;
-  function rowsParts(s) { return $$('.row__v, .row__l', s); }
+  function parts(s) { return $$('.state__label, .state__title, .state__p, .row', s); }
+  function setRail(p) {
+    if (MOTION) { gsap.set(railFill, { scaleX: p }); gsap.set(railDot, { xPercent: p * 100 }); }
+    else { railFill.style.transform = 'scaleX(' + p + ')'; railDot.style.transform = 'translateX(' + p * 100 + '%)'; }
+  }
   function setPills(i) {
     pills.forEach(function (p, k) { p.classList.toggle('is-on', k === i); p.setAttribute('aria-selected', String(k === i)); });
-    if (!heroST) rail.style.setProperty('--p', String(i / 2));
   }
   function goState(i) {
     if (i === cur) return;
     var from = states[cur], to = states[i];
     cur = i; setPills(i);
+    if (!heroST) setRail(i / 2);
     if (!MOTION) { states.forEach(function (s, k) { s.classList.toggle('is-on', k === i); }); return; }
-    if (stTl) stTl.progress(1).kill();
-    stTl = gsap.timeline();
-    stTl.to(linesOf(from), { yPercent: -105, duration: .45, ease: 'power2.in', stagger: .025 }, 0)
-      .to(rowsParts(from), { y: -14, opacity: 0, duration: .4, ease: 'power2.in', stagger: .02 }, 0)
-      .add(function () { from.classList.remove('is-on'); to.classList.add('is-on'); }, .5)
-      .fromTo(linesOf(to), { yPercent: 105 }, { yPercent: 0, duration: .9, ease: 'power3.out', stagger: .055 }, .5)
-      .fromTo(rowsParts(to), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .035 }, .7)
-      .add(function () { countUp($$('[data-count]', to)); }, .75);
+    gsap.killTweensOf(parts(from).concat(parts(to)));
+    to.classList.add('is-on');
+    gsap.to(parts(from), { opacity: 0, y: -12, duration: .45, ease: 'power2.out', stagger: .03, overwrite: true,
+      onComplete: function () { if (states[cur] !== from) from.classList.remove('is-on'); } });
+    gsap.fromTo(parts(to), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .75, ease: 'power3.out', stagger: .05, delay: .15, overwrite: true });
+    countUp(to, .3);
   }
+  function easeIO(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   pills.forEach(function (p) {
     p.addEventListener('click', function () {
       var i = +p.dataset.go;
       if (heroST) {
-        var y = heroST.start + (heroST.end - heroST.start) * [0.06, 0.5, 0.94][i];
-        if (lenis) lenis.scrollTo(y, { duration: 1.6 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+        var y = heroST.start + (heroST.end - heroST.start) * [0.04, 0.5, 0.96][i];
+        if (lenis) lenis.scrollTo(y, { duration: 1.2, easing: easeIO }); else window.scrollTo({ top: y, behavior: 'smooth' });
       } else goState(i);
     });
   });
@@ -161,8 +165,7 @@
     if (next === lang) return;
     lang = next;
     try { localStorage.setItem('lang', lang); } catch (e) {}
-    if (stTl) stTl.progress(1).kill();
-    unsplitAll(); applyTexts(); splitAll();
+    applyTexts();
     if (MOTION) ScrollTrigger.refresh();
   }
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { switchLang(b.dataset.lang); }); });
@@ -171,11 +174,11 @@
   root.classList.remove('i18n-pending');
   players.forEach(function (p) { p.setLang(); });
 
-  if (!MOTION) return; /* static mode: reduced motion or no GSAP */
+  if (!MOTION) { $$('[data-count]').forEach(function (e) { counted.add(e); }); return; }
 
-  /* ---------- smooth scroll ---------- */
+  /* ---------- smooth scroll: the only smoothing layer ---------- */
   if (window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
     window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
@@ -187,29 +190,21 @@
       var el = id.length > 1 ? $(id) : null;
       if (!el) return;
       e.preventDefault();
-      var target = id === '#top' ? 0 : el;
-      if (lenis) lenis.scrollTo(target, { duration: 1.6 }); else el.scrollIntoView({ behavior: 'smooth' });
+      if (lenis) lenis.scrollTo(id === '#top' ? 0 : el, { duration: 1.4, easing: easeIO }); else el.scrollIntoView({ behavior: 'smooth' });
     });
   });
 
-  // split and build motion only after the fonts are in, otherwise line breaks are measured with the fallback font
-  var started = false;
-  function start() {
-  if (started) return; started = true;
-  root.classList.remove('is-wait');
-  splitAll();
-
-  /* ---------- intro ---------- */
-  var intro = gsap.timeline({ delay: .1 });
-  intro.from('.hero__bg, .hero__cut', { opacity: 0, duration: 1.4, ease: 'power2.out' }, 0)
-    .from('.hero__word', { yPercent: 10, opacity: 0, duration: 1.8, ease: 'power3.out' }, .1)
-    .from('.hero__glass', { opacity: 0, duration: 1.2, ease: 'power2.out' }, .35)
-    .from('.rail__line', { scaleX: 0, transformOrigin: '0 50%', duration: 1.4, ease: 'power3.inOut' }, .3)
-    .from('.pill', { opacity: 0, y: 8, duration: .8, stagger: .08, ease: 'power3.out' }, .9)
-    .from(linesOf($('.hero__id')).concat(linesOf(states[0])), { yPercent: 105, duration: 1, stagger: .05, ease: 'power3.out' }, .6)
-    .from(rowsParts(states[0]), { y: 16, opacity: 0, duration: .8, stagger: .04, ease: 'power3.out' }, 1)
-    .add(function () { countUp($$('[data-count]', states[0])); }, 1.05)
-    .from('.top', { opacity: 0, duration: .8 }, .8);
+  /* ---------- intro: soft fade and rise ---------- */
+  gsap.timeline({ delay: .1, defaults: { ease: 'power3.out' } })
+    .from('.hero__bg, .hero__cut', { opacity: 0, duration: 1.2, ease: 'power2.out' }, 0)
+    .from('.hero__word, .glass__word', { opacity: 0, y: 30, duration: 1.4 }, .1)
+    .from('.glass__img', { opacity: 0, duration: 1, ease: 'power2.out' }, .3)
+    .from(railFill.parentNode, { opacity: 0, duration: .9, ease: 'power2.out' }, .4)
+    .from('.hero__name, .hero__role', { opacity: 0, y: 16, duration: .9, stagger: .08 }, .5)
+    .from(parts(states[0]), { opacity: 0, y: 16, duration: .8, stagger: .05 }, .65)
+    .from('.pill', { opacity: 0, y: 8, duration: .7, stagger: .06 }, .8)
+    .from('.top', { opacity: 0, duration: .8, ease: 'power2.out' }, .8)
+    .add(function () { countUp(states[0]); }, .9);
 
   /* ---------- header color over light sections ---------- */
   var topBar = $('.top');
@@ -220,101 +215,72 @@
 
   var mm = gsap.matchMedia();
 
-  /* ---------- desktop: pinned hero + growing cases ---------- */
+  /* ---------- desktop ---------- */
   mm.add(DESK_Q, function () {
-    var word = $('.hero__word-in');
-    var io2 = gsap.parseEase('power2.inOut');
-    // scroll progress -> dot position, with calm stops at 0, .5 and 1
-    function dotOf(p) {
-      if (p < .14) return 0;
-      if (p < .38) return io2((p - .14) / .24) * .5;
-      if (p < .62) return .5;
-      if (p < .86) return .5 + io2((p - .62) / .24) * .5;
-      return 1;
-    }
+    var words = $$('.hero__word-in, .glass__word-in');
+    // hero: free scroll, the dot follows progress 1:1, the state switches at thresholds
     heroST = ScrollTrigger.create({
       trigger: '.hero', start: 'top top', end: 'bottom bottom',
       onUpdate: function (s) {
-        var d = dotOf(s.progress);
-        rail.style.setProperty('--p', d.toFixed(4));
-        word.style.setProperty('--wx', (-2 - d * 6).toFixed(3) + 'vw');
-        var i = d < .25 ? 0 : d < .75 ? 1 : 2;
+        var p = s.progress;
+        setRail(p);
+        var i = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;
         if (i !== cur) goState(i);
       }
     });
-
-    // calm exit: hero texts fade as the hero scrolls away, so nothing slides under the header
-    gsap.to('.hero__panel, .hero__id, .rail', {
-      opacity: 0, y: -40, ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'bottom 98%', end: 'bottom 55%', scrub: true }
-    });
+    ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', toggleClass: 'is-anim' });
+    // big letters: small transform-only parallax
+    gsap.fromTo(words, { x: 0 }, { x: function () { return -window.innerWidth * .05; }, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+    // hero texts fade as the hero leaves, so nothing slides under the header
+    gsap.to('.hero__panel, .hero__id, .rail', { opacity: 0, y: -30, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'bottom 98%', end: 'bottom 55%', scrub: true } });
 
     $$('.case').forEach(function (c) {
       var box = $('.media__box', c), meta = $('.case__meta', c);
       var extras = $$('.vbar, .media__note', c);
-      var player = players.filter(function (p) { return c.contains(p.fig); })[0];
-      gsap.set(box, { scale: .58, y: '5vh' });
-      gsap.set(extras, { opacity: 0 });
-      gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 75%', end: 'top -30%', scrub: .6 } })
-        .to(box, { scale: 1, y: 0, ease: 'none', duration: 1 }, 0)
-        .to(extras, { opacity: 1, ease: 'none', duration: .2 }, .8);
+      var player = playerIn(c);
+      // will-change only while the case is on screen
+      ScrollTrigger.create({ trigger: c, start: 'top bottom', end: 'bottom top', toggleClass: 'is-anim' });
+      // video grows from a card while the case scrolls in (transform only), then keeps a slow drift: never stands still
+      gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 90%', end: 'bottom bottom', scrub: true } })
+        .fromTo(box, { scale: .62, y: '6vh' }, { scale: 1, y: 0, ease: 'power2.out', duration: .6 }, 0)
+        .fromTo(extras, { opacity: 0 }, { opacity: 1, ease: 'power1.inOut', duration: .15 }, .45)
+        .fromTo(box.parentNode, { y: 0 }, { y: '-2.5vh', ease: 'none', duration: .4 }, .6)
+        .fromTo(meta, { y: '3vh' }, { y: '-2vh', ease: 'none', duration: 1 }, 0);
 
-      // text: lines come in once, numbers count up
-      var no = $('.case__no', c), rest = rowsParts(meta).concat($$('.case__stack', c));
-      gsap.set(no, { opacity: 0, y: 20 });
-      gsap.set(linesOf(meta), { yPercent: 105 });
-      gsap.set(rest, { opacity: 0, y: 14 });
+      // text: soft rise once, numbers count once
+      var items = $$('.case__no, .case__k, .case__t, .case__p, .row, .case__stack', meta);
+      gsap.set(items, { opacity: 0, y: 18 });
       ScrollTrigger.create({
-        trigger: c, start: 'top 40%', once: true,
+        trigger: c, start: 'top 55%', once: true,
         onEnter: function () {
-          gsap.to(no, { opacity: 1, y: 0, duration: 1, ease: 'power3.out' });
-          gsap.to(linesOf(meta), { yPercent: 0, duration: .95, stagger: .05, ease: 'power3.out', delay: .1 });
-          gsap.to(rest, { opacity: 1, y: 0, duration: .8, stagger: .04, ease: 'power3.out', delay: .35 });
-          countUp($$('[data-count]', meta), .45);
+          gsap.to(items, { opacity: 1, y: 0, duration: .8, stagger: .06, ease: 'power3.out' });
+          countUp(meta, .35);
         }
       });
       if (player) {
-        ScrollTrigger.create({
-          trigger: c, start: 'top 20%', end: 'bottom 80%',
-          onToggle: function (s) { player.want(s.isActive); }
-        });
+        ScrollTrigger.create({ trigger: c, start: 'top 25%', end: 'bottom 75%', onToggle: function (s) { player.want(s.isActive); } });
       }
     });
 
     return function () {
       heroST = null;
-      rail.style.setProperty('--p', String(cur / 2)); word.style.removeProperty('--wx');
+      setRail(cur / 2);
       players.forEach(function (p) { p.want(false); });
-      gsap.set('.hero__panel, .hero__id, .rail', { clearProps: 'opacity,transform' });
     };
   });
 
   /* ---------- narrow: light reveals ---------- */
   mm.add(NARROW_Q, function () {
-    rail.style.setProperty('--p', String(cur / 2));
+    setRail(cur / 2);
     $$('.case').forEach(function (c) {
-      gsap.from($$('.case__no, .case__meta .sl, .row, .case__stack, .media', c), {
-        y: 24, opacity: 0, duration: .9, stagger: .04, ease: 'power3.out',
-        scrollTrigger: { trigger: c, start: 'top 75%', once: true }
+      gsap.from($$('.case__no, .case__k, .case__t, .case__p, .row, .case__stack, .media', c), {
+        y: 20, opacity: 0, duration: .8, stagger: .05, ease: 'power3.out',
+        scrollTrigger: { trigger: c, start: 'top 80%', once: true, onEnter: function () { countUp(c, .3); } }
       });
     });
   });
 
-  // re-split lines when the width changes (text columns are in vw)
-  var lastW = window.innerWidth, rT = 0;
-  window.addEventListener('resize', function () {
-    clearTimeout(rT);
-    rT = setTimeout(function () {
-      if (window.innerWidth === lastW) return;
-      lastW = window.innerWidth;
-      if (stTl) stTl.progress(1).kill();
-      unsplitAll(); splitAll();
-      ScrollTrigger.refresh();
-    }, 250);
-  });
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
-  }
-  root.classList.add('is-wait');
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
-  setTimeout(start, 1500);
 })();

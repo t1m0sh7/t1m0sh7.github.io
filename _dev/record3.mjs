@@ -3,7 +3,7 @@ import { chromium } from 'file:///C:/projects/job/visual/demo/node_modules/playw
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/';
-const OUT = 'C:/projects/portfolio-site/_shots/v3/';
+const OUT = process.env.OUT || 'C:/projects/portfolio-site/_shots/v3/';
 const TMP = OUT + '_rec/';
 const FF = 'C:/projects/job/visual/demo/node_modules/ffmpeg-static/ffmpeg.exe';
 const LANG = process.env.LANG_ || 'ru';

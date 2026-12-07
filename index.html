@@ -32,7 +32,6 @@
 <script src="js/i18n.js" defer></script>
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/vendor/SplitText.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
@@ -61,7 +60,7 @@
         <p class="hero__word"><span class="hero__word-in" data-i18n="word">Тимофей</span></p>
         <div class="hero__cut"></div>
       </div>
-      <div class="hero__glass" aria-hidden="true"></div>
+      <div class="hero__glass" aria-hidden="true"><div class="glass__img"></div><p class="glass__word"><span class="glass__word-in" data-i18n="word">Тимофей</span></p></div>
 
       <div class="frame" aria-hidden="true"><i class="frame__c frame__c--tl"></i><i class="frame__c frame__c--tr"></i><i class="frame__c frame__c--bl"></i><i class="frame__c frame__c--br"></i></div>
 
@@ -69,7 +68,7 @@
         <div class="state is-on" data-state="0" id="st-0" role="tabpanel" aria-labelledby="tab-0">
           <p class="state__label" data-i18n="s1_label">01 / Обо мне</p>
           <h2 class="state__title"><span class="ln" data-i18n="s1_t1">От идеи</span><span class="ln" data-i18n="s1_t2">до продакшена</span></h2>
-          <p class="state__p" data-split data-i18n="s1_p">Разработчик в швейцарской IT-компании. Делаю веб-платформы, внутренние системы и Telegram-ботов.</p>
+          <p class="state__p" data-i18n="s1_p">Разработчик в швейцарской IT‑компании. Делаю веб‑платформы, внутренние системы и Telegram‑ботов.</p>
           <ul class="rows">
             <li class="row"><span class="row__v" data-count="2">2</span><span class="row__l" data-i18n="s1_l1">года в разработке</span></li>
             <li class="row"><span class="row__v" data-count="4">4</span><span class="row__l" data-i18n="s1_l2">проекта сделал с нуля</span></li>
@@ -80,7 +79,7 @@
         <div class="state" data-state="1" id="st-1" role="tabpanel" aria-labelledby="tab-1">
           <p class="state__label" data-i18n="s2_label">02 / Опыт</p>
           <h2 class="state__title"><span class="ln" data-i18n="s2_t1">Работает</span><span class="ln" data-i18n="s2_t2">в продакшене</span></h2>
-          <p class="state__p" data-split data-i18n="s2_p">Сделал с нуля и веду систему для многопрофильного медицинского центра. Сделал платформу швейцарской IT-компании.</p>
+          <p class="state__p" data-i18n="s2_p">Сделал с нуля и веду систему для многопрофильного медицинского центра. Сделал платформу швейцарской IT‑компании.</p>
           <ul class="rows">
             <li class="row"><span class="row__v" data-count="8000" data-suffix="+">8 000+</span><span class="row__l" data-i18n="s2_l1">клинических записей</span></li>
             <li class="row"><span class="row__v" data-count="6000" data-suffix="+">6 000+</span><span class="row__l" data-i18n="s2_l2">приемов</span></li>
@@ -91,7 +90,7 @@
         <div class="state" data-state="2" id="st-2" role="tabpanel" aria-labelledby="tab-2">
           <p class="state__label" data-i18n="s3_label">03 / Стек</p>
           <h2 class="state__title"><span class="ln" data-i18n="s3_t1">AI-first</span><span class="ln" data-i18n="s3_t2">разработка</span></h2>
-          <p class="state__p" data-split data-i18n="s3_p">Пишу код в Claude Code с субагентами и автоматизирую рутину. Задачу веду сам, от постановки до деплоя.</p>
+          <p class="state__p" data-i18n="s3_p">Пишу код в Claude Code с субагентами и автоматизирую рутину. Задачу веду сам, от постановки до деплоя.</p>
           <ul class="rows">
             <li class="row"><span class="row__v">TypeScript · Node.js</span><span class="row__l" data-i18n="s3_l1">бэкенд и боты</span></li>
             <li class="row"><span class="row__v">React 19 · Next.js</span><span class="row__l" data-i18n="s3_l2">интерфейсы</span></li>
@@ -107,7 +106,7 @@
       </div>
 
       <div class="rail">
-        <div class="rail__line" aria-hidden="true"><i class="rail__fill"></i><i class="rail__dot"></i><i class="rail__end rail__end--l"></i><i class="rail__end rail__end--r"></i></div>
+        <div class="rail__line" aria-hidden="true"><i class="rail__fill"></i><i class="rail__dotw"><i class="rail__dot"></i></i><i class="rail__end rail__end--l"></i><i class="rail__end rail__end--r"></i></div>
         <div class="rail__tabs" role="tablist" aria-label="Обо мне, опыт, стек" data-i18n-aria="tabs_aria">
           <button type="button" class="pill is-on" role="tab" id="tab-0" aria-controls="st-0" aria-selected="true" data-go="0">01 <span data-i18n="p1">Обо мне</span></button>
           <button type="button" class="pill" role="tab" id="tab-1" aria-controls="st-1" aria-selected="false" data-go="1">02 <span data-i18n="p2">Опыт</span></button>
@@ -130,7 +129,7 @@
             <p class="case__no" aria-hidden="true">01</p>
             <p class="case__k" data-i18n="c1_kicker">Медцентр · в продакшене с 2025</p>
             <h3 class="case__t" id="c1-h"><span class="ln" data-i18n="c1_t1">Система</span><span class="ln" data-i18n="c1_t2">клиники</span></h3>
-            <p class="case__p" data-split data-i18n="c1_text">Сделал с нуля систему ведения пациентов и веду ее. Роли, аудит, интеграция с МИС, AI на Claude API.</p>
+            <p class="case__p" data-i18n="c1_text">Сделал с нуля систему ведения пациентов и веду ее. Роли, аудит, интеграция с МИС, AI на Claude API.</p>
             <ul class="rows rows--dark">
               <li class="row"><span class="row__v" data-count="8000" data-suffix="+">8 000+</span><span class="row__l" data-i18n="c1_l1">клинических записей</span></li>
               <li class="row"><span class="row__v" data-count="6000" data-suffix="+">6 000+</span><span class="row__l" data-i18n="c1_l2">приемов</span></li>
@@ -140,8 +139,8 @@
           </div>
           <figure class="media" data-video style="--nw:1920px;--r:1.6">
             <div class="media__box">
-              <video muted playsinline loop preload="none" width="1920" height="1200"
-                poster="assets/img/clinic-system-ru.webp"
+              <img class="media__poster" alt="" decoding="async" aria-hidden="true">
+              <video muted playsinline loop preload="metadata" width="1920" height="1200"
                 data-src-ru="assets/video/clinic-system-ru.mp4" data-src-en="assets/video/clinic-system-en.mp4"
                 data-poster-ru="assets/img/clinic-system-ru.webp" data-poster-en="assets/img/clinic-system-en.webp"
                 aria-label="Видео: система клиники" data-i18n-aria="c1_video"></video>
@@ -149,7 +148,7 @@
             <figcaption class="vbar">
               <button type="button" class="vbar__btn vbar__pp" aria-label="Смотреть" data-i18n-aria="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M5 3v10l8-5z"/><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/></svg></button>
               <span class="vbar__time"><span class="vbar__cur">0:00</span> / <span class="vbar__dur">0:57</span></span>
-              <span class="vbar__line" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Перемотка" data-i18n-aria="seek"><i class="vbar__fill"></i><i class="vbar__dot"></i></span>
+              <span class="vbar__line" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Перемотка" data-i18n-aria="seek"><i class="vbar__fill"></i><i class="vbar__dotw"><i class="vbar__dot"></i></i></span>
               <span class="vbar__tag" data-i18n="vlang">RU</span>
               <button type="button" class="vbar__btn vbar__fs" aria-label="Во весь экран" data-i18n-aria="fs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
             </figcaption>
@@ -168,7 +167,7 @@
             <p class="case__no" aria-hidden="true">02</p>
             <p class="case__k" data-i18n="c2_kicker">Telegram-бот + Mini App</p>
             <h3 class="case__t" id="c2-h"><span class="ln" data-i18n="c2_t1">Бот записи</span><span class="ln" data-i18n="c2_t2">в клинику</span></h3>
-            <p class="case__p" data-split data-i18n="c2_text">Пациент записывается в Mini App или просто пишет боту. AI на Claude разбирает заявку и отвечает.</p>
+            <p class="case__p" data-i18n="c2_text">Пациент записывается в Mini App или просто пишет боту. AI на Claude разбирает заявку и отвечает.</p>
             <ul class="rows rows--dark">
               <li class="row"><span class="row__v" data-i18n="c2_v1">Mini App</span><span class="row__l" data-i18n="c2_l1">запись через календарь</span></li>
               <li class="row"><span class="row__v" data-i18n="c2_v2">AI</span><span class="row__l" data-i18n="c2_l2">разбор заявок</span></li>
@@ -178,8 +177,8 @@
           </div>
           <figure class="media" data-video style="--nw:1920px;--r:1.7778">
             <div class="media__box">
-              <video muted playsinline loop preload="none" width="1920" height="1080"
-                poster="assets/img/clinic-bot-ru.webp"
+              <img class="media__poster" alt="" decoding="async" aria-hidden="true">
+              <video muted playsinline loop preload="metadata" width="1920" height="1080"
                 data-src-ru="assets/video/clinic-bot-ru.mp4" data-src-en="assets/video/clinic-bot-en.mp4"
                 data-poster-ru="assets/img/clinic-bot-ru.webp" data-poster-en="assets/img/clinic-bot-en.webp"
                 aria-label="Видео: бот записи в клинику" data-i18n-aria="c2_video"></video>
@@ -187,7 +186,7 @@
             <figcaption class="vbar">
               <button type="button" class="vbar__btn vbar__pp" aria-label="Смотреть" data-i18n-aria="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M5 3v10l8-5z"/><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/></svg></button>
               <span class="vbar__time"><span class="vbar__cur">0:00</span> / <span class="vbar__dur">1:14</span></span>
-              <span class="vbar__line" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Перемотка" data-i18n-aria="seek"><i class="vbar__fill"></i><i class="vbar__dot"></i></span>
+              <span class="vbar__line" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Перемотка" data-i18n-aria="seek"><i class="vbar__fill"></i><i class="vbar__dotw"><i class="vbar__dot"></i></i></span>
               <span class="vbar__tag" data-i18n="vlang">RU</span>
               <button type="button" class="vbar__btn vbar__fs" aria-label="Во весь экран" data-i18n-aria="fs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
             </figcaption>
@@ -206,7 +205,7 @@
             <p class="case__no" aria-hidden="true">03</p>
             <p class="case__k" data-i18n="c3_kicker">Свой продукт · бот + PWA</p>
             <h3 class="case__t" id="c3-h"><span class="ln" data-i18n="c3_t1">Finance</span><span class="ln" data-i18n="c3_t2">Tracker</span></h3>
-            <p class="case__p" data-split data-i18n="c3_text">Записывает расходы голосом или текстом. Мультивалютность, бюджеты, серии. Ассистент задач с Todoist.</p>
+            <p class="case__p" data-i18n="c3_text">Записывает расходы голосом или текстом. Мультивалютность, бюджеты, серии. Ассистент задач с Todoist.</p>
             <ul class="rows rows--dark">
               <li class="row"><span class="row__v" data-i18n="c3_v1">Голос</span><span class="row__l" data-i18n="c3_l1">сказал расход, бот записал</span></li>
               <li class="row"><span class="row__v" data-i18n="c3_v2">PWA</span><span class="row__l" data-i18n="c3_l2">бюджеты и статистика</span></li>
@@ -216,8 +215,8 @@
           </div>
           <figure class="media" data-video style="--nw:1920px;--r:1.7778">
             <div class="media__box">
-              <video muted playsinline loop preload="none" width="1920" height="1080"
-                poster="assets/img/finance-ru.webp"
+              <img class="media__poster" alt="" decoding="async" aria-hidden="true">
+              <video muted playsinline loop preload="metadata" width="1920" height="1080"
                 data-src-ru="assets/video/finance-ru.mp4" data-src-en="assets/video/finance-en.mp4"
                 data-poster-ru="assets/img/finance-ru.webp" data-poster-en="assets/img/finance-en.webp"
                 aria-label="Видео: Finance Tracker" data-i18n-aria="c3_video"></video>
@@ -225,7 +224,7 @@
             <figcaption class="vbar">
               <button type="button" class="vbar__btn vbar__pp" aria-label="Смотреть" data-i18n-aria="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M5 3v10l8-5z"/><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/></svg></button>
               <span class="vbar__time"><span class="vbar__cur">0:00</span> / <span class="vbar__dur">0:52</span></span>
-              <span class="vbar__line" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Перемотка" data-i18n-aria="seek"><i class="vbar__fill"></i><i class="vbar__dot"></i></span>
+              <span class="vbar__line" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Перемотка" data-i18n-aria="seek"><i class="vbar__fill"></i><i class="vbar__dotw"><i class="vbar__dot"></i></i></span>
               <span class="vbar__tag" data-i18n="vlang">RU</span>
               <button type="button" class="vbar__btn vbar__fs" aria-label="Во весь экран" data-i18n-aria="fs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
             </figcaption>
@@ -241,9 +240,9 @@
         <div class="case__in">
           <div class="case__meta">
             <p class="case__no" aria-hidden="true">04</p>
-            <p class="case__k" data-i18n="c4_kicker">Швейцарская IT-компания · онлайн</p>
+            <p class="case__k" data-i18n="c4_kicker">Швейцарская IT‑компания · онлайн</p>
             <h3 class="case__t" id="c4-h"><span class="ln" data-i18n="c4_t1">Платформа</span><span class="ln" data-i18n="c4_t2">KERN</span></h3>
-            <p class="case__p" data-split data-i18n="c4_text">Сделал с нуля мультиязычную платформу компании. Интерактивная 3D-сцена и каталог услуг.</p>
+            <p class="case__p" data-i18n="c4_text">Сделал с нуля мультиязычную платформу компании. Интерактивная 3D-сцена и каталог услуг.</p>
             <ul class="rows rows--dark">
               <li class="row"><span class="row__v" data-count="5">5</span><span class="row__l" data-i18n="c4_l1">языков</span></li>
               <li class="row"><span class="row__v" data-count="60" data-suffix="+">60+</span><span class="row__l" data-i18n="c4_l2">услуг в каталоге</span></li>

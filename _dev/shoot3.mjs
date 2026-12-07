@@ -1,7 +1,7 @@
 // v3 frames: hero states, cases, contact, phone. Usage: node _dev/shoot3.mjs [ru|en] [W] [H]
 import { chromium } from 'file:///C:/projects/job/visual/demo/node_modules/playwright-core/index.mjs';
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/';
-const OUT = 'C:/projects/portfolio-site/_shots/v3/';
+const OUT = process.env.OUT || 'C:/projects/portfolio-site/_shots/v3/';
 const LANG = process.argv[2] || 'ru';
 const W = +(process.argv[3] || 1440), H = +(process.argv[4] || 900);
 const tag = `${LANG}_${W}`;

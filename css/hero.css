@@ -1,10 +1,11 @@
 /* Hero photo. This is the only file to change to swap the photo:
    replace "hero_d1" with "hero_d2" (spare) in every path below. Files are in assets/img/:
-   hero_X-{1280,1920,2880}.webp (photo), hero_X_cut-{...}.webp (cut-out, same framing), hero_X-s.webp (small, blurred footer). */
+   hero_X-{1280,1920,2880}.webp (photo), hero_X_cut-{...}.webp (cut-out, same framing),
+   hero_X-blur.webp (pre-blurred, used behind the glass panel and in the contact section). */
 :root {
   --hero-bg: url(../assets/img/hero_d1-1920.webp);
   --hero-cut: url(../assets/img/hero_d1_cut-1920.webp);
-  --hero-soft: url(../assets/img/hero_d1-s.webp);
+  --hero-blur: url(../assets/img/hero_d1-blur.webp);
 }
 @media (max-width: 700px) and (max-resolution: 1.5dppx) {
   :root {
