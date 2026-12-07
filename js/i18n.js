@@ -1,7 +1,7 @@
 /* Texts for the RU/EN switch. Keys match data-i18n, data-i18n-aria and data-i18n-alt in index.html. */
 window.I18N = {
   ru: {
-    doc_title: 'Тимофей Сигуньков, AI-инженер',
+    doc_title: 'Тимофей Сигуньков, Fullstack-разработчик',
     skip: 'К кейсам',
     nav_aria: 'Разделы',
     mark: 'Портфолио · 2026',
@@ -10,7 +10,7 @@ window.I18N = {
     nav_contact: 'Контакты',
     name: 'Тимофей Сигуньков',
     word: 'Тимофей',
-    role: 'AI-инженер · Full-stack',
+    role: 'Fullstack-разработчик',
     tabs_aria: 'Обо мне, опыт, стек',
 
     p1: 'Обо мне',
@@ -20,8 +20,8 @@ window.I18N = {
     s1_p: 'Разработчик в швейцарской IT‑компании. Делаю веб‑платформы, внутренние системы и Telegram‑ботов.',
     s1_l1: 'года в разработке',
     s1_l2: 'проекта сделал с нуля',
-    s1_v3: 'AI-first',
-    s1_l3: 'Claude Code и субагенты',
+    s1_v3: 'Интеграция AI',
+    s1_l3: 'Claude, OpenAI там, где нужно',
     s1_l4: 'работаю удаленно',
 
     p2: 'Опыт',
@@ -36,9 +36,9 @@ window.I18N = {
 
     p3: 'Стек',
     s3_label: '03 / Стек',
-    s3_t1: 'AI-first',
-    s3_t2: 'разработка',
-    s3_p: 'Пишу код в Claude Code с субагентами и автоматизирую рутину. Задачу веду сам, от постановки до деплоя.',
+    s3_t1: 'Веб-системы',
+    s3_t2: 'и автоматизация',
+    s3_p: 'Делаю бэкенд, интерфейсы, ботов и интеграции. Задачу веду сам, от постановки до деплоя.',
     s3_l1: 'бэкенд и боты',
     s3_l2: 'интерфейсы',
     s3_l3: 'данные',
@@ -120,7 +120,7 @@ window.I18N = {
   },
 
   en: {
-    doc_title: 'Timofey Sigunkov, AI Engineer',
+    doc_title: 'Timofey Sigunkov, Fullstack Developer',
     skip: 'Skip to work',
     nav_aria: 'Sections',
     mark: 'Portfolio · 2026',
@@ -129,7 +129,7 @@ window.I18N = {
     nav_contact: 'Contact',
     name: 'Timofey Sigunkov',
     word: 'Timofey',
-    role: 'AI Engineer · Full-stack',
+    role: 'Fullstack developer',
     tabs_aria: 'About, experience, stack',
 
     p1: 'About',
@@ -139,8 +139,8 @@ window.I18N = {
     s1_p: 'Developer at a Swiss IT company. I build web platforms, internal tools and Telegram bots.',
     s1_l1: 'years in development',
     s1_l2: 'projects built from scratch',
-    s1_v3: 'AI-first',
-    s1_l3: 'Claude Code and subagents',
+    s1_v3: 'AI integration',
+    s1_l3: 'Claude, OpenAI where it helps',
     s1_l4: 'remote',
 
     p2: 'Experience',
@@ -155,9 +155,9 @@ window.I18N = {
 
     p3: 'Stack',
     s3_label: '03 / Stack',
-    s3_t1: 'AI-first',
-    s3_t2: 'development',
-    s3_p: 'I write code in Claude Code with subagents and automate the routine. I own each task from spec to deploy.',
+    s3_t1: 'Web systems',
+    s3_t2: 'and automation',
+    s3_p: 'I build backends, interfaces, bots and integrations. I own each task from spec to deploy.',
     s3_l1: 'backend and bots',
     s3_l2: 'interfaces',
     s3_l3: 'data',
