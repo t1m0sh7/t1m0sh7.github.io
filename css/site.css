@@ -56,11 +56,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .top.is-dark { color: var(--ink); }
 .top__mark { margin-right: auto; opacity: .9; }
 .top__nav { display: flex; gap: 26px; }
-.top__nav a, .lang button { opacity: .78; transition: opacity .25s; }
-.top__nav a:hover, .lang button:hover, .lang button[aria-pressed="true"] { opacity: 1; }
-.lang { display: flex; gap: 2px; margin-left: 10px; }
-.lang button { padding: 6px 7px; font-weight: 500; font-size: 10.5px; letter-spacing: .06em; }
-.lang button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.top__nav a { opacity: .78; transition: opacity .25s; }
+.top__nav a:hover { opacity: 1; }
+/* language switch: a small segmented pill, the active language is a filled chip.
+   Light on the photo/contact (white header), inverted over the light sections (.is-dark). No backdrop-filter: cheap on scroll. */
+.lang {
+  display: flex; gap: 2px; margin-left: 10px; padding: 3px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .62); background: rgba(20, 20, 21, .2);
+  transition: border-color .4s var(--ease), background-color .4s var(--ease);
+}
+.lang button {
+  min-width: 38px; padding: 7px 10px; border-radius: 999px;
+  font-weight: 600; font-size: 12px; line-height: 1; letter-spacing: .08em; color: #fff; opacity: .82;
+  transition: background-color .3s var(--ease), color .3s var(--ease), opacity .25s;
+}
+.lang button:hover { opacity: 1; }
+.lang button[aria-pressed="true"] { opacity: 1; background: #fff; color: var(--ink); cursor: default; }
+.lang button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.top.is-dark .lang { border-color: rgba(20, 20, 21, .42); background: rgba(255, 255, 255, .34); }
+.top.is-dark .lang button { color: var(--ink); }
+.top.is-dark .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
 /* ---------- frame with corner marks ---------- */
 .frame {

@@ -181,9 +181,81 @@
 
   if (!MOTION) { $$('[data-count]').forEach(function (e) { counted.add(e); }); return; }
 
+  /* ---------- hero steps (desktop): one gesture = one state, no empty scroll between states ----------
+     Wheel, trackpad, swipe and keys inside the pinned hero go to the next/previous state with a short glide.
+     The rest of that gesture (trackpad inertia, fast wheel spin) is swallowed, so it never skips a state
+     and never carries on into the cases. Down from the last state and up from the first one scroll as usual. */
+  // lock = glide time; time based on purpose: a glide cut short by a pill or a link never leaves the hero stuck
+  var STEP_P = [0, .5, 1], STEP_MS = 780;
+  var step = { on: false, until: 0, lastT: 0, lastAbs: 0, took: false, touch: 0 };
+  function heroZone(dir) {
+    if (!step.on || !heroST || !lenis) return null;
+    var a = heroST.start, b = heroST.end, y = lenis.targetScroll;
+    // coming back up from the cases: the first up gesture lands on the last state
+    if (y < a - 2 || y > b + (dir < 0 ? window.innerHeight * .6 : 2)) return null;
+    return { a: a, b: b, y: y };
+  }
+  function stepTarget(z, dir) {
+    var at = function (i) { return z.a + (z.b - z.a) * STEP_P[i]; };
+    var p = (z.y - z.a) / (z.b - z.a), i = p < 1 / 3 ? 0 : p < 2 / 3 ? 1 : 2;  // same thresholds as the states
+    if (dir > 0) return i < 2 ? at(i + 1) : null;
+    if (z.y > z.b + 2) return at(2);
+    return i > 0 ? at(i - 1) : null;
+  }
+  function stepGo(y) {
+    step.until = performance.now() + STEP_MS; step.took = true;
+    lenis.scrollTo(y, { duration: .75, easing: easeIO, force: true });
+  }
+  // true = the hero used the input, so neither Lenis nor the browser scrolls
+  function heroIntent(dir, fresh) {
+    var z = heroZone(dir);
+    if (!z) return false;
+    if (performance.now() < step.until) return true;
+    if (!fresh && step.took) return true;      // tail of the gesture that already made a step
+    var y = stepTarget(z, dir);
+    if (y === null) return false;              // edge: let it scroll on
+    stepGo(y);
+    return true;
+  }
+  function heroWheel(d) {
+    var e = d.event;
+    if (!step.on || e.ctrlKey) return true;
+    if (e.type === 'wheel') {
+      if (Math.abs(d.deltaX) > Math.abs(d.deltaY) || !d.deltaY) return true;
+      var now = performance.now(), abs = Math.abs(d.deltaY);
+      // a new gesture: a pause in the wheel stream, or a clear new push on top of trackpad inertia
+      var fresh = now - step.lastT > 160 || abs > step.lastAbs * 1.6 + 4;
+      step.lastT = now; step.lastAbs = abs;
+      if (fresh) step.took = false;
+      if (heroIntent(d.deltaY > 0 ? 1 : -1, fresh)) { if (e.cancelable) e.preventDefault(); return false; }
+      return true;
+    }
+    if (e.type === 'touchstart') { step.touch = 0; step.took = false; return true; }
+    if (e.type === 'touchmove') {
+      if (step.touch === 2) return true;       // this swipe scrolls normally
+      if (step.touch === 1) { if (e.cancelable) e.preventDefault(); return false; }
+      if (Math.abs(d.deltaY) < 2) return true;
+      if (heroIntent(d.deltaY > 0 ? 1 : -1, true)) { step.touch = 1; if (e.cancelable) e.preventDefault(); return false; }
+      step.touch = 2; return true;
+    }
+    if (e.type === 'touchend' && step.touch === 1) return false;
+    return true;
+  }
+  window.addEventListener('keydown', function (e) {
+    if (!step.on || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key, dir = 0;
+    if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) dir = 1;
+    else if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) dir = -1;
+    if (!dir) return;
+    var tg = e.target, tag = tg && tg.tagName;
+    if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (k === ' ' && /^(BUTTON|A)$/.test(tag)))) return;
+    step.took = false;
+    if (heroIntent(dir, true)) e.preventDefault();
+  });
+
   /* ---------- smooth scroll: the only smoothing layer ---------- */
   if (window.Lenis) {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
+    lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1, virtualScroll: heroWheel });
     window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
@@ -227,6 +299,7 @@
   mm.add(DESK_Q, function () {
     var words = $$('.hero__word-in, .glass__word-in');
     // hero: free scroll, the dot follows progress 1:1, the state switches at thresholds
+    step.on = !!lenis;
     heroST = ScrollTrigger.create({
       trigger: '.hero', start: 'top top', end: 'bottom bottom',
       onUpdate: function (s) {
@@ -273,7 +346,7 @@
     });
 
     return function () {
-      heroST = null;
+      heroST = null; step.on = false;
       setRail(cur / 2);
       players.forEach(function (p) { p.want(false); });
     };
