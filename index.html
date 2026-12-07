@@ -22,6 +22,11 @@
 <script>
   (function () {
     var d = document.documentElement, l = null;
+    // ?p=clinic-bot works like #clinic-bot (LinkedIn and some apps drop the #anchor from links)
+    try {
+      var u = new URL(location.href), p = u.searchParams.get('p');
+      if (p && /^[a-z0-9-]+$/.test(p)) { u.searchParams.delete('p'); u.hash = p; history.replaceState(null, '', u.href); }
+    } catch (e) {}
     // ?lang=en|ru wins over the saved choice and the browser language
     try { l = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) {}
     if (l !== 'ru' && l !== 'en') try { l = localStorage.getItem('lang'); } catch (e) {}
